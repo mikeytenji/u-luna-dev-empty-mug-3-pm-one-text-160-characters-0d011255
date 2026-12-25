@@ -18,6 +18,10 @@ def validate(text):
             raise ValueError("text must be a single line without control characters")
     if "  " in text:
         raise ValueError("text must not contain double spaces")
+    if chr(9) in text:
+        raise ValueError("text must not contain tabs")
+    if not text.endswith("."):
+        raise ValueError("text must end with a period")
     lowered = text.lower()
     for anchor in ("3pm", "coffee", "mug", "clay", "kiln"):
         if anchor not in lowered:
